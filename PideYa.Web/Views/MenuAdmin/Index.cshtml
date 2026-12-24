@@ -1,0 +1,43 @@
+@model IEnumerable<PideYa.Web.Models.Producto>
+@{
+    ViewData["Title"] = "Administración del menú";
+}
+
+<h1>Administración del menú</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Nombre</td>
+            <td>@p.Precio.ToString("C")</td>
+            <td>
+                @if (p.Activo)
+                {
+                    <span class="badge bg-success">Activo</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Inactivo</span>
+                }
+            </td>
+            <td>
+                <form asp-action="CambiarEstado" asp-route-id="@p.Id" method="post">
+                    <button type="submit" class="btn btn-sm @(p.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                        @(p.Activo ? "Desactivar" : "Activar")
+                    </button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

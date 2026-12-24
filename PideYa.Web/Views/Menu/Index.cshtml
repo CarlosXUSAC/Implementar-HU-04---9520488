@@ -1,0 +1,16 @@
+@model IEnumerable<PideYa.Web.Models.Producto>
+@{
+    ViewData["Title"] = "Menú del día";
+}
+
+<h1>Menú del día</h1>
+
+<ul class="list-group">
+@foreach (var p in Model)
+{
+    <li class="list-group-item d-flex justify-content-between">
+        <span>@p.Nombre</span>
+        <span>@p.Precio.ToString("C")</span>
+    </li>
+}
+</ul>
